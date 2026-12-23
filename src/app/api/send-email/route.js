@@ -70,6 +70,7 @@ export async function POST(request) {
   const email = field("email");
   const name = job ? field("firstName") + " " + field("lastName") : field("name");
   const phone = field("phone");
+  if (!phone) return fail(400, "Veuillez renseigner votre numéro de téléphone.");
   const subject = job ? "Candidature" : field("subject");
   const message = field("message");
   if (!name || name.length > 160 || !subject || subject.length > 200 ||
