@@ -57,7 +57,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href="/contact#faq"
                   className="text-white hover:text-primary-400 transition-colors text-sm"
                 >
                   Nous contacter
