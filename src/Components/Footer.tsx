@@ -89,7 +89,7 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4 ">Nous contacter</h3>
             <ul className="space-y-1 text-white text-sm flex flex-col">
               <Link href="https://maps.app.goo.gl/CjJzRhR3uetD8nhFA">
-                <li>20C, Résidence Maamora Rue Oued Sebbou</li>
+                <li>20C, Résidence Maamora Rue Oued Sebou</li>
               </Link>
               <Link href="https://maps.app.goo.gl/CjJzRhR3uetD8nhFA">
                 <li>Immeuble 7 Sala Al Jadida 11100</li>
