@@ -98,8 +98,18 @@ const Footer = () => {
                 <li>Email: contact@racinesphysio.com</li>
               </Link>
               <Link href="tel:+212641380017">
-                <li>Téléphone: +212 641-380-017</li>
-              </Link>
+  <li className="hover:underline">
+    Mobile : +212 6 41 38 00 17
+  </li>
+</Link>
+<Link href="tel:+212537834945">
+  <li className="hover:underline">
+    Fixe : +212 5 37 83 49 45
+  </li>
+</Link>
+<li className="mt-2 italic">
+  Sur rendez-vous uniquement
+</li>
             </ul>
           </div>
           {/* Social media */}
