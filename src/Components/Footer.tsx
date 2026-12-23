@@ -25,12 +25,20 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Quick Links */}
+                    {/* Quick Links */}
           <div>
             <h3 className="text-lg font-semibold mb-4 xl1440:ml-28">
               Liens rapides
             </h3>
             <ul className="space-y-2 xl1440:ml-28">
+              <li>
+                <Link
+                  href="/le-cabinet"
+                  className="text-white hover:text-primary-400 transition-colors text-sm"
+                >
+                  Le cabinet
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/nos-traitements"
@@ -44,26 +52,42 @@ const Footer = () => {
                   href="/parcours-patients"
                   className="text-white hover:text-primary-400 transition-colors text-sm"
                 >
-                  Parcours patients
+                  Parcours patient
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/le-cabinet"
-                  className="text-white hover:text-primary-400  transition-colors text-sm"
+                  href="/contact"
+                  className="text-white hover:text-primary-400 transition-colors text-sm"
                 >
-                  Le cabinet
+                  Nous contacter
                 </Link>
               </li>
-
-              {/* Add more links */}
             </ul>
           </div>
 
-          {/* Legal */}
+          {/* Useful Information */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 xl1440:ml-20">Plus</h3>
+            <h3 className="text-lg font-semibold mb-4 xl1440:ml-20">
+              Informations utiles
+            </h3>
             <ul className="space-y-2 xl1440:ml-20">
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-white hover:text-primary-400 transition-colors text-sm"
+                >
+                  Prendre rendez-vous
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-white hover:text-primary-400 transition-colors text-sm"
+                >
+                  Questions fréquentes
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/blog"
@@ -72,15 +96,6 @@ const Footer = () => {
                   Blog
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/le-cabinet"
-                  className="text-white hover:text-primary-400 transition-colors text-sm"
-                >
-                  FAQ&lsquo;s
-                </Link>
-              </li>
-              {/* Add more legal links */}
             </ul>
           </div>
 
@@ -114,32 +129,58 @@ const Footer = () => {
           </div>
           {/* Social media */}
           <div>
-            <h3 className="text-lg font-semibold mb-4 ">les réseaux sociaux</h3>
-            <ul className="space-y-1 text-white text-sm flex items-center gap-4">
-              <Link
-                href="https://www.facebook.com/cabinetracines20"
-                target="_blank"
-              >
-                <CiFacebook className="w-7 h-7" />
-              </Link>
-              <Link
-                href="https://www.instagram.com/cabinet.racines/"
-                target="_blank"
-              >
-                <CiInstagram className="w-7 h-7" />
-              </Link>
-              <Link
-                href="https://ma.linkedin.com/in/racines-physio-608bb52a4"
-                target="_blank"
-              >
-                <CiLinkedin className="w-7 h-7" />
-              </Link>
-              <Link
-                href="https://api.whatsapp.com/send/?phone=212641380017"
-                target="_blank"
-              >
-                <FaWhatsapp className="w-7 h-7" />
-              </Link>
+            <h3 className="text-lg font-semibold mb-4">
+              Suivez-nous
+            </h3>
+
+            <ul className="text-white text-sm flex items-center gap-4">
+              <li>
+                <Link
+                  href="https://www.facebook.com/cabinetracines20"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Cabinet Racines sur Facebook"
+                  className="transition-opacity duration-300 hover:opacity-70"
+                >
+                  <CiFacebook className="w-7 h-7" />
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="https://www.instagram.com/cabinet.racines/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Cabinet Racines sur Instagram"
+                  className="transition-opacity duration-300 hover:opacity-70"
+                >
+                  <CiInstagram className="w-7 h-7" />
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="https://ma.linkedin.com/in/racines-physio-608bb52a4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Cabinet Racines sur LinkedIn"
+                  className="transition-opacity duration-300 hover:opacity-70"
+                >
+                  <CiLinkedin className="w-7 h-7" />
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="https://wa.me/212641380017"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Contacter le Cabinet Racines sur WhatsApp"
+                  className="transition-opacity duration-300 hover:opacity-70"
+                >
+                  <FaWhatsapp className="w-7 h-7" />
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
@@ -147,20 +188,23 @@ const Footer = () => {
         {/* Copyright */}
         <div className="mt-10 py-6 text-center">
           <p className="text-white text-sm">
-            &copy; {new Date().getFullYear()}
+            &copy; {new Date().getFullYear()} Cabinet Racines.
+            Tous droits réservés.
+          </p>
+
+          <p className="text-white text-xs mt-2 opacity-80">
+            Conception et développement par{" "}
             <Link
               href="https://pointvirgul.com/"
               target="_blank"
-              className="underline"
+              rel="noopener noreferrer"
+              className="font-semibold hover:underline"
             >
-              {" "}
-              Point Virgul.{" "}
+              Point Virgul
             </Link>
-            All rights reserved.
           </p>
         </div>
       </div>
-      {/* Foo */}
     </footer>
   );
 };
