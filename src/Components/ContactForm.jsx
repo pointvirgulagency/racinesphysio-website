@@ -1,17 +1,53 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
+
+import Script from "next/script";
+
+function SecurityCheck({ action }) {
+  const slot = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const sitekey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    if (!loaded || !sitekey || !slot.current) return;
+    const api = window.turnstile;
+    let id;
+    let active = true;
+    try {
+      id = api.render(slot.current, {
+        sitekey, action, language: "fr", size: "flexible",
+        "refresh-expired": "auto",
+        callback: () => { if (active) setFailed(false); },
+        "error-callback": () => { if (active) setFailed(true); return true; },
+      });
+    } catch {
+      setFailed(true);
+    }
+    return () => {
+      active = false;
+      if (id != null) api.remove(id);
+    };
+  }, [loaded, action, sitekey]);
+
+  return (
+    <div className="mb-4">
+      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        onReady={() => setLoaded(true)} onError={() => setFailed(true)} />
+      <div ref={slot} />
+      {(!sitekey || failed) && (
+        <p role="alert">Vérification indisponible. Rechargez la page ou appelez le
+          <a href="tel:+212537834945"> 05 37 83 49 45</a>.</p>
+      )}
+    </div>
+  );
+}
 
 export default function ContactSection() {
   const [activeForm, setActiveForm] = useState("general"); // "general" or "recruitment"
   const [formData, setFormData] = useState({
-   general: {
-  name: "",
-  email: "",
-  phone: "",
-  subject: "",
-  message: "",
-},
+    general: { name: "", email: "", phone: "", subject: "", message: "" },
     recruitment: {
       firstName: "",
       lastName: "",
@@ -35,6 +71,10 @@ export default function ContactSection() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   const handleFormChange = formType => {
+    if (busy.current || formType === activeForm) return;
+    setCvFileName("");
+    setCoverLetterFileName("");
+    setFormData(prev => ({ ...prev, recruitment: { ...prev.recruitment, cv: null, coverLetter: null } }));
     setActiveForm(formType);
     // Reset status when switching forms
     setSubmissionStatus({ state: "idle", message: "" });
@@ -70,73 +110,53 @@ export default function ContactSection() {
     }
   };
 
+  const [attempt, setAttempt] = useState(0);
+  const busy = useRef(false);
   // Updated handleSubmit function to use our own API endpoint
   const handleSubmit = async (e, formType) => {
     e.preventDefault();
-    setSubmissionStatus({ state: "sending", message: "Envoi en cours..." });
-
-    // The API endpoint we created
-    const apiEndpoint = "/api/send-email";
-
-    const formDataToSend = new FormData();
-    const data =
-      formType === "general" ? formData.general : formData.recruitment;
-
-    // Append all form fields to the FormData object
-    for (const key in data) {
-      // Ensure we don't append null file inputs
-      if (data[key] !== null) {
-        formDataToSend.append(key, data[key]);
-      }
+    if (busy.current || formType !== activeForm) return;
+    const form = e.currentTarget;
+    const body = new FormData(form);
+    const error = message => setSubmissionStatus({ state: "error", message });
+    if (formType === "recruitment") {
+      const cv = body.get("cv");
+      if (!cv?.size) return error("Veuillez joindre votre CV.");
+      if (cv.size + (body.get("coverLetter")?.size || 0) > 4000000)
+        return error("Les pièces jointes doivent totaliser 4 Mo maximum.");
     }
-
+    if (!body.get("cf-turnstile-response"))
+      return error("Terminez la vérification anti-spam puis cliquez à nouveau sur Envoyer.");
+    body.set("formType", formType);
+    busy.current = true;
+    setSubmissionStatus({ state: "sending", message: "Envoi en cours…" });
     try {
-      const response = await fetch(apiEndpoint, {
-        method: "POST",
-        body: formDataToSend,
-        // No 'Content-Type' header needed; the browser sets it for FormData
-      });
-
-      if (response.ok) {
-        setSubmissionStatus({
-          state: "success",
-          message: "Message envoyé avec succès! Nous vous répondrons bientôt.",
-        });
-        // Reset form after successful submission
-        if (formType === "general") {
-          setFormData({
-            ...formData,
-           general: { name: "", email: "", phone: "", subject: "", message: "" },
-          });
-        } else {
-          setFormData({
-            ...formData,
-            recruitment: {
-              firstName: "",
-              lastName: "",
-              email: "",
-              phone: "",
-              cv: null,
-              coverLetter: null,
-              message: "",
-            },
-          });
-          setCvFileName("");
-          setCoverLetterFileName("");
-          // Reset file input fields in the form element
-          e.target.reset();
-        }
-      } else {
-        const result = await response.json();
-        const errorMessage =
-          result.message || "Une erreur est survenue lors de l'envoi.";
-        throw new Error(errorMessage);
-      }
-    } catch (error) {
+      const response = await fetch("/api/send-email", { method: "POST", body });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result)
+        return error(result?.message || "Envoi impossible. Appelez le 05 37 83 49 45.");
       setSubmissionStatus({
-        state: "error",
-        message: `Erreur: ${error.message}`,
+        state: "success",
+        message: formType === "general"
+          ? "Demande transmise. Tout rendez-vous doit être confirmé par le cabinet."
+          : "Votre candidature a bien été transmise. Merci !",
       });
+      form.reset();
+      setFormData(prev => ({
+        ...prev,
+        [formType]: formType === "general"
+          ? { name: "", email: "", phone: "", subject: "", message: "" }
+          : { firstName: "", lastName: "", email: "", phone: "", cv: null, coverLetter: null, message: "" },
+      }));
+      if (formType === "recruitment") {
+        setCvFileName("");
+        setCoverLetterFileName("");
+      }
+    } catch {
+      error("Envoi non confirmé. Appelez le 05 37 83 49 45 en cas de doute.");
+    } finally {
+      busy.current = false;
+      setAttempt(n => n + 1);
     }
   };
 
@@ -154,6 +174,7 @@ export default function ContactSection() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
+        role="status"
         className={`p-3 rounded-2xl text-center text-sm mb-4 ${
           colors[submissionStatus.state]
         }`}
@@ -203,6 +224,7 @@ export default function ContactSection() {
             <motion.button
               whileHover={{ y: -3 }}
               whileTap={{ y: 0 }}
+              disabled={submissionStatus.state === "sending"}
               onClick={() => handleFormChange("general")}
               className={`px-6 py-3 rounded-full text-lg font-medium transition-all ${
                 activeForm === "general"
@@ -216,6 +238,7 @@ export default function ContactSection() {
             <motion.button
               whileHover={{ y: -3 }}
               whileTap={{ y: 0 }}
+              disabled={submissionStatus.state === "sending"}
               onClick={() => handleFormChange("recruitment")}
               className={`px-6 py-3 rounded-full text-lg font-medium transition-all ${
                 activeForm === "recruitment"
@@ -238,17 +261,17 @@ export default function ContactSection() {
             {/* Form Info Sidebar */}
             <div className="bg-main text-white p-8 md:col-span-2">
               <h3 className="text-2xl font-bold mb-5 xl1440:mt-20 mt-8">
-                Comment pouvons-nous vous aider?
+                Comment pouvons-nous vous aider ?
               </h3>
               <p className="mb-10 text-gray-300">
                 {activeForm === "general"
                   ? "Utilisez ce formulaire pour nous poser une question, demander des informations, ou prendre rendez-vous."
-                  : "Vous souhaitez rejoindre notre équipe? Envoyez-nous votre candidature via ce formulaire."}
+                  : "Vous souhaitez rejoindre notre équipe ? Envoyez-nous votre candidature via ce formulaire."}
               </p>
 
               <div className="mt-10">
                 <h4 className="font-medium mb-2 text-second">
-                  Horaires d'ouverture
+                  Horaires d’ouverture
                 </h4>
                 <ul className="space-y-2 text-gray-300">
                   <li className="flex justify-between">
@@ -370,25 +393,25 @@ export default function ContactSection() {
                       />
                  </div>
 
-<div>
-  <label
-    htmlFor="patientPhone"
-    className="block text-sm font-medium text-gray-700 mb-1"
-  >
-    Téléphone
-  </label>
-  <input
-    type="tel"
-    id="patientPhone"
-    name="phone"
-    autoComplete="tel"
-    placeholder="Ex. 06 12 34 56 78"
-    maxLength={24}
-    value={formData.general.phone}
-    onChange={e => handleInputChange(e, "general")}
-    className="w-full px-4 py-3 rounded-3xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#58B195] transition-all"
-  />
-</div>
+                    <div>
+                      <label
+                        htmlFor="patientPhone"
+                        className="block text-sm font-medium text-gray-700 mb-1"
+                      >
+                        Téléphone
+                      </label>
+                      <input
+                        type="tel"
+                        id="patientPhone"
+                        name="phone"
+                        autoComplete="tel"
+                        placeholder="Ex. 06 12 34 56 78"
+                        maxLength={24}
+                        value={formData.general.phone}
+                        onChange={e => handleInputChange(e, "general")}
+                        className="w-full px-4 py-3 rounded-3xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#58B195] transition-all"
+                      />
+                    </div>
                     <div>
                       <label
                         htmlFor="subject"
@@ -426,6 +449,8 @@ export default function ContactSection() {
                     </div>
 
                     <div>
+                      <p className="text-sm text-gray-600 mb-3">Pour votre confidentialité, évitez tout détail médical dans ce formulaire.</p>
+                      <SecurityCheck key={attempt} action="general" />
                       <StatusMessage />
                       <motion.button
                         whileHover={{ y: -2 }}
@@ -532,7 +557,7 @@ export default function ContactSection() {
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
-                        CV <span className="text-red-500">*</span>
+                        CV (4 Mo au total avec la lettre) <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
                         <input
@@ -540,7 +565,7 @@ export default function ContactSection() {
                           id="cv"
                           name="cv"
                           accept=".pdf,.doc,.docx"
-                          className="hidden"
+                          className="sr-only"
                           onChange={e => handleFileChange(e, "cv")}
                           required
                         />
@@ -580,7 +605,7 @@ export default function ContactSection() {
                           id="coverLetter"
                           name="coverLetter"
                           accept=".pdf,.doc,.docx"
-                          className="hidden"
+                          className="sr-only"
                           onChange={e => handleFileChange(e, "coverLetter")}
                         />
                         <label
@@ -628,6 +653,7 @@ export default function ContactSection() {
                     </div>
 
                     <div>
+                      <SecurityCheck key={attempt} action="recruitment" />
                       <StatusMessage />
                       <motion.button
                         whileHover={{ y: -2 }}
