@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -10,29 +12,86 @@ const unavailable = () => fail(503, "Service indisponible. Appelez le 05 37 83 4
 const invalid = () => fail(400, "Vérifiez les champs, votre e-mail et les pièces jointes.");
 const receipt = [
   "Bonjour,",
-  "Merci pour votre message. Votre demande a bien été transmise au Cabinet Racines.",
-  "Si vous avez demandé un rendez-vous, notre équipe vous contactera pour le confirmer.",
+  "Merci pour votre message. Notre équipe a bien reçu votre demande.",
+  "Si vous souhaitez prendre rendez-vous, nous vous contacterons pour convenir d’un créneau. Votre rendez-vous reste à confirmer.",
   "À bientôt,",
-  "Cabinet Racines • Kinésithérapie\nSur rendez-vous uniquement\n+212 6 41 38 00 17  |  +212 5 37 83 49 45\nhttps://www.racinesphysio.com",
+  "Cabinet Racines • Kinésithérapie\nSur rendez-vous uniquement\n+212 6 41 38 00 17  |  +212 5 37 83 49 45\nhttps://wa.me/212641380017\nhttps://www.racinesphysio.com",
 ].join("\n\n");
 
-const receiptHtml = `
-<div lang="fr" style="max-width:540px;margin:auto;font:16px/1.6 Arial,sans-serif;color:#1e3a3a">
-  <div style="padding:22px;background:#1e3a3a;color:white">
-    <strong style="font-size:24px">Cabinet Racines</strong><br>Kinésithérapie
-  </div>
-  <div style="padding:22px;background:#f6f8f6">
-    Bonjour,
-    <p>Merci pour votre message. Votre demande a bien été transmise au Cabinet Racines.</p>
-    <p>Si vous avez demandé un rendez-vous, notre équipe vous contactera pour le confirmer.</p>
-    <p>À bientôt,<br><strong>L’équipe du Cabinet Racines</strong></p>
-    <hr style="border:0;border-top:1px solid #b8ccc5">
-    <small>Sur rendez-vous uniquement</small><br>
-    <a style="color:#1e3a3a" href="tel:+212641380017">+212 6 41 38 00 17</a> ·
-    <a style="color:#1e3a3a" href="tel:+212537834945">+212 5 37 83 49 45</a><br>
-    <a style="color:#1e3a3a" href="https://www.racinesphysio.com">www.racinesphysio.com</a>
-  </div>
-</div>`;
+const web = "https://www.racinesphysio.com";
+const green = "#1e3a3a";
+const cid = "racines-logo@racinesphysio.com";
+
+async function getLogo() {
+  try {
+    const content = await readFile(path.join(process.cwd(), "public/images/whiteLogo.png"));
+    return [{ content, filename: "Racines.png", contentType: "image/png", cid, contentDisposition: "inline" }];
+  } catch {
+    // L'envoi reste possible si le fichier n'est pas inclus dans la fonction Vercel.
+    return [];
+  }
+}
+
+function safe(value) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+function button(url, label, secondary = false) {
+  return `<a href="${safe(url)}" style="display:inline-block;background:${secondary ? "#d9eee5" : green};color:${secondary ? green : "#ffffff"};font:bold 14px/22px Arial,sans-serif;border-radius:24px;padding:11px 17px;margin:0 5px 8px 0;text-decoration:none">${label}</a>`;
+}
+
+function layout(logo, label, title, content, bottom) {
+  const src = logo.length ? "cid:" + cid : web + "/images/whiteLogo.png";
+  return `<div lang="fr" style="background:#edf3f0;padding:14px 5px">
+  <table role="presentation" width="100%" align="center" border="0" cellspacing="0" cellpadding="0"
+    style="font-family:Arial,sans-serif;color:${green};max-width:560px;margin:auto;table-layout:fixed;background:#ffffff;border-radius:16px">
+    <tr><td bgcolor="${green}" style="padding:23px 26px;border-radius:16px 16px 0 0;background:${green};border-bottom:4px solid #80c9b0">
+      <img src="${src}" width="155" alt="Racines Kinésithérapie" style="display:block;width:155px;height:auto;color:white;font-size:15px">
+    </td></tr>
+    <tr><td style="padding:26px;font:16px/1.55 Arial,sans-serif;overflow-wrap:anywhere;word-break:break-word">
+      <div style="font:bold 11px/16px Arial,sans-serif;letter-spacing:1.6px;color:#316d60">${label}</div>
+      <h1 style="font:normal 29px/1.15 Georgia,serif;color:${green};margin:10px 0 20px">${title}</h1>
+      ${content}
+    </td></tr>
+    <tr><td bgcolor="#f5f7f3" style="padding:18px 26px;color:#385954;border-radius:0 0 16px 16px;font:14px/1.65 Arial,sans-serif">${bottom}</td></tr>
+  </table></div>`;
+}
+
+function receiptHtml(logo) {
+  return layout(logo, "CABINET RACINES", "Merci pour votre message.",
+    `<p>Bonjour,</p>
+    <p>Notre équipe a bien reçu votre demande.</p>
+    <p>Si vous souhaitez prendre rendez-vous, nous vous contacterons pour convenir d’un créneau. <strong>Votre rendez-vous reste à confirmer.</strong></p>
+    <p style="margin-bottom:24px">À bientôt,<br><strong>L’équipe du Cabinet Racines</strong></p>
+    ${button("https://wa.me/212641380017", "Écrire sur WhatsApp")}
+    ${button("tel:+212537834945", "Appeler le cabinet", true)}`,
+    `<strong>Sur rendez-vous uniquement</strong><br>
+    Résidence Maâmora, immeuble 7, 20C<br>Rue Oued Sebbou, Sala Al Jadida<br>
+    <a style="color:${green};white-space:nowrap" href="tel:+212641380017">+212 6 41 38 00 17</a> ·
+    <a style="color:${green};white-space:nowrap" href="tel:+212537834945">+212 5 37 83 49 45</a><br>
+    <a style="color:${green}" href="${web}">www.racinesphysio.com</a>`);
+}
+
+function notification(logo, job, name, phone, email, subject, message) {
+  const digits = phone.replace(/\D/g, "");
+  const international = phone.startsWith("+") ? digits :
+    digits.startsWith("00") ? digits.slice(2) :
+    /^0[567]\d{8}$/.test(digits) ? "212" + digits.slice(1) :
+    /^212[567]\d{8}$/.test(digits) ? digits : "";
+  const wa = /^[1-9]\d{7,14}$/.test(international) ? international : "";
+  const tel = "tel:" + (wa ? "+" + wa : digits);
+  const mail = "mailto:" + encodeURIComponent(email.split("@")[0]) + "@" + email.split("@")[1];
+  return layout(logo, job ? "NOUVELLE CANDIDATURE" : "NOUVELLE DEMANDE", safe(name),
+    `<p style="line-height:1.8"><a style="color:${green}" href="${tel}">${safe(phone)}</a><br>
+    <a style="color:${green}" href="${safe(mail)}">${safe(email)}</a></p>
+    ${button(tel, "Appeler")}${wa ? button("https://wa.me/" + wa, "WhatsApp", true) : ""}${button(mail, "Répondre par email", true)}
+    <div style="margin-top:18px;border-top:1px solid #d3e2db;padding-top:18px">
+    <strong>${safe(subject)}</strong>
+    <p style="margin:10px 0 0">${safe(message || "Aucun message complémentaire.").replace(/\r?\n/g, "<br>")}</p></div>`,
+    job ? "Le CV est joint à cet email." : "Formulaire de contact · Cabinet Racines");
+}
+
 
 export async function POST(request) {
   const user = process.env.EMAIL_SERVER_USER;
@@ -96,6 +155,7 @@ export async function POST(request) {
     }
   }
 
+  const logo = await getLogo();
   const smtp = nodemailer.createTransport({
     service: "gmail", auth: { user, pass },
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
@@ -109,7 +169,8 @@ export async function POST(request) {
         "Nom : " + name, "E-mail : " + email, "Téléphone : " + (phone || "Non renseigné"),
         "Objet : " + subject, "", message,
       ].join("\n"),
-      attachments,
+      html: notification(logo, job, name, phone, email, subject, message),
+      attachments: [...attachments, ...logo],
     });
     if (!result.accepted?.length) return unavailable();
     if (result.rejected?.length) console.warn("Racines: livraison partielle au cabinet");
@@ -123,7 +184,7 @@ export async function POST(request) {
     try {
       await smtp.sendMail({
         from, to: { name: "", address: email }, replyTo: cabinet,
-        subject: "Votre demande – Cabinet Racines", text: receipt, html: receiptHtml,
+        subject: "Votre demande – Cabinet Racines", text: receipt, html: receiptHtml(logo), attachments: logo,
         headers: { "Auto-Submitted": "auto-replied" },
       });
     } catch {
