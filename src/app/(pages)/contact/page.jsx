@@ -42,18 +42,21 @@ function page() {
           className="relative z-20 flex flex-col xl1440:mt-44 mt-24"
         >
           <div className="flex flex-col xl1440:w-1/2 gap-4 justify-center items-center m-auto text-center">
-            <h2 className="text-main font-bold xl1440:text-5xl text-3xl xl1440:leading-[3.5rem] w-10/12">
-              Contact Racines
-            </h2>
-            <p className=" text-[#FEFFFF] xl1440:text-2xl text-xl mt-2 opacity-90 w-[85%]">
-              Explorez nos articles sur la santé, la physiothérapie et le
-              bien-être
-            </p>
+            <h1 className="text-main font-bold xl1440:text-5xl text-3xl xl1440:leading-[3.5rem] w-10/12">
+  Contactez-nous
+</h1>
+<p className="text-[#FEFFFF] xl1440:text-2xl text-xl mt-2 opacity-90 w-[85%]">
+  Chaque accompagnement commence par un premier échange.
+  Notre équipe est à votre écoute pour répondre à vos
+  questions et organiser votre rendez-vous.
+</p>
           </div>
         </motion.div>
         <ContactFrom />
         <div className="relative z-20 pt-32 xl1440:pt-0">
-          <Faq />
+          <div id="faq" className="scroll-mt-28">
+  <Faq />
+</div>
           <div className=" xl1440:-mt-80">
             <div className="z-0 relative -mt-96 mb-[45rem]">
               <Map />
