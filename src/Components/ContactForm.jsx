@@ -398,11 +398,12 @@ export default function ContactSection() {
                         htmlFor="patientPhone"
                         className="block text-sm font-medium text-gray-700 mb-1"
                       >
-                        Téléphone
+                        Téléphone <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="tel"
                         id="patientPhone"
+                        required
                         name="phone"
                         autoComplete="tel"
                         placeholder="Ex. 06 12 34 56 78"
