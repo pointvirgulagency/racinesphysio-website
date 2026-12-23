@@ -5,12 +5,13 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 export default function ContactSection() {
   const [activeForm, setActiveForm] = useState("general"); // "general" or "recruitment"
   const [formData, setFormData] = useState({
-    general: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
+   general: {
+  name: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
+},
     recruitment: {
       firstName: "",
       lastName: "",
@@ -105,7 +106,7 @@ export default function ContactSection() {
         if (formType === "general") {
           setFormData({
             ...formData,
-            general: { name: "", email: "", subject: "", message: "" },
+           general: { name: "", email: "", phone: "", subject: "", message: "" },
           });
         } else {
           setFormData({
@@ -367,8 +368,27 @@ export default function ContactSection() {
                         required
                         className="w-full px-4 py-3 rounded-3xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#58B195] transition-all"
                       />
-                    </div>
+                 </div>
 
+<div>
+  <label
+    htmlFor="patientPhone"
+    className="block text-sm font-medium text-gray-700 mb-1"
+  >
+    Téléphone
+  </label>
+  <input
+    type="tel"
+    id="patientPhone"
+    name="phone"
+    autoComplete="tel"
+    placeholder="Ex. 06 12 34 56 78"
+    maxLength={24}
+    value={formData.general.phone}
+    onChange={e => handleInputChange(e, "general")}
+    className="w-full px-4 py-3 rounded-3xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#58B195] transition-all"
+  />
+</div>
                     <div>
                       <label
                         htmlFor="subject"
