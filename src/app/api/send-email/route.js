@@ -65,6 +65,7 @@ export async function POST(request) {
             <h1>Nouveau message de contact</h1>
             <p><strong>Nom:</strong> ${name}</p>
             <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Téléphone :</strong> ${String(formData.get("phone") || "").replace(/[^0-9+().\s-]/g, "").trim() || "Non renseigné"}</p>
             <p><strong>Objet:</strong> ${formData.get("subject")}</p>
             <hr />
             <p><strong>Message:</strong></p>
