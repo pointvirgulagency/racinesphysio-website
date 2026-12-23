@@ -94,8 +94,8 @@ const Footer = () => {
               <Link href="https://maps.app.goo.gl/CjJzRhR3uetD8nhFA">
                 <li>Immeuble 7 Sala Al Jadida 11100</li>
               </Link>
-              <Link href="mailto:info@cabinetracines.com">
-                <li>Email: info@cabinetracines.com</li>
+              <Link href="mailto:contact@racinesphysio.com">
+                <li>Email: contact@racinesphysio.com</li>
               </Link>
               <Link href="tel:+212641380017">
                 <li>Téléphone: +212 641-380-017</li>
