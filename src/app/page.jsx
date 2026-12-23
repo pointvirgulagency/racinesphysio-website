@@ -108,7 +108,7 @@ const LeCabinet = () => {
                 ensemble
                 <br /> faisons le premier pas
               </span>
-              <br /> vers la guerison
+              <br /> vers la guérison
             </h1>
             <p className="mb-2 text-sm sm:text-base md:text-lg lg:text-xl text-white opacity-80">
               Chez Racines Physio, nous combinons expertise et soins
