@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   },
   description:
     "À Sala Al Jadida, le Cabinet Racines accueille sur rendez-vous les patients de la région Rabat-Salé-Kénitra en kinésithérapie et rééducation fonctionnelle.",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "fr_MA",
