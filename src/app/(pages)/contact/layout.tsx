@@ -7,10 +7,63 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const clinic = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "@id": "https://www.racinesphysio.com/#cabinet",
+  name: "Cabinet Racines",
+  url: "https://www.racinesphysio.com/",
+  medicalSpecialty: { "@id": "https://schema.org/Physiotherapy" },
+  telephone: "+212641380017",
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+212537834945",
+  },
+  email: "contact@racinesphysio.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "20C, Résidence Maamora, Immeuble 7, Rue Oued Sebou",
+    addressLocality: "Sala Al Jadida",
+    addressRegion: "Rabat-Salé-Kénitra",
+    postalCode: "11100",
+    addressCountry: "MA",
+  },
+  hasMap: "https://maps.app.goo.gl/CjJzRhR3uetD8nhFA",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday",
+      ],
+      opens: "09:00",
+      closes: "20:00",
+    },
+  ],
+  sameAs: [
+    "https://www.facebook.com/cabinetracines20",
+    "https://www.instagram.com/cabinet.racines/",
+  ],
+};
+
 export default function ContactLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(clinic).replace(/</g, "\\u003c"),
+        }}
+      />
+      {children}
+    </>
+  );
 }
+
