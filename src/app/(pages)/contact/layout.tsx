@@ -36,11 +36,18 @@ const clinic = {
         "https://schema.org/Wednesday",
         "https://schema.org/Thursday",
         "https://schema.org/Friday",
+      ],
+      opens: "09:00",
+      closes: "20:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
         "https://schema.org/Saturday",
         "https://schema.org/Sunday",
       ],
       opens: "09:00",
-      closes: "20:00",
+      closes: "19:00",
     },
   ],
   sameAs: [
