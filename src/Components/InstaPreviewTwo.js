@@ -49,10 +49,10 @@ const InstagramSection = () => {
             <div className="w-[100%] xl1440:w-[70%] m-auto p-8 bg-[#c5e7df] rounded-3xl my-6">
               <div className="flex justify-between gap-10 flex-col">
                 <div className="h-60 rounded-3xl">
-                  <Link href="/blog/blogone">
+                  <Link href="/blog/kinesitherapie-grossesse">
                     <Image
-                      src="/images/blog/blogone.png"
-                      alt="Blog Image"
+                      src="/images/blog/kinesitherapie-grossesse.webp"
+                      alt="Kinésithérapie pendant la grossesse"
                       width={800}
                       height={600}
                       className="w-full h-full object-cover rounded-3xl"
@@ -67,8 +67,8 @@ const InstagramSection = () => {
                     Conseils et techniques adaptées pour soulager les inconforts
                     liés à la grossesse.
                   </p>
-                  <span className="text-[#6b7280] pb-6">2 Mars 2025</span>
-                  <Link href="/blog/blogone">
+                  <span className="text-[#6b7280] pb-6">3 septembre 2026</span>
+                  <Link href="/blog/kinesitherapie-grossesse">
                     <button className="absolute bottom-0 right-0 bg-main w-14 h-14 rounded-full flex justify-center items-center text-white hover:bg-second transition-colors duration-300">
                       <FaArrowRight className="w-8 h-8" />
                     </button>
