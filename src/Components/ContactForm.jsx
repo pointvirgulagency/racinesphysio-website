@@ -296,11 +296,11 @@ export default function ContactSection() {
                   </li>
                   <li className="flex justify-between">
                     <span>Samedi :</span>
-                    <span>9h00 - 20h00</span>
+                    <span>9h00 - 19h00</span>
                   </li>
                   <li className="flex justify-between">
                     <span>Dimanche :</span>
-                    <span>9h00 - 20h00</span>
+                    <span>9h00 - 19h00</span>
                   </li>
                 </ul>
               </div>
