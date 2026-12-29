@@ -26,7 +26,7 @@ const AccordionItem = ({ question, answer, isOpen, onClick }) => {
           isOpen ? "max-h-96" : "max-h-0"
         }`}
       >
-        <div className="p-6 pt-0 text-main opacity-50">
+        <div className="p-6 pt-0 text-main">
           <p>{answer}</p>
         </div>
       </div>
@@ -110,7 +110,7 @@ const FaqSection = () => {
             <h2 className="xl1440:text-5xl text-2xl md:text-5xl font-bold mb-4">
               Des questions ? <br></br> Nous avons les réponses
             </h2>
-            <p className=" xl1440:text-lg text-gray-300 mb-8 max-w-md text-base">
+            <p className="xl1440:text-lg text-main mb-8 max-w-md text-base">
               Vous vous demandez si une ordonnance est nécessaire, combien de
               temps dure une séance, ou si les soins sont remboursés ? Cette
               section répond aux questions les plus courantes pour vous
