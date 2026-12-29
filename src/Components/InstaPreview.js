@@ -59,8 +59,7 @@ const InstagramSection = () => {
             className="flex justify-center items-center group"
           >
             <Image
-              src="/images/instaphone.webp"
-              unoptimized
+              src="/images/instaphone.svg"
               alt="Instagram profile preview for Cabinet Racines"
               className="object-cover rounded-[30px] transition-transform duration-300 group-hover:scale-105"
               width={500}

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { FaArrowRight } from "react-icons/fa";
@@ -132,6 +131,23 @@ const PhysiotherapySection = () => {
     return cards.slice(startIndex, startIndex + cardsPerView);
   };
 
+  const getCardImage = card => {
+    // Placeholder images based on card type
+    const images = {
+      1: "/images/nostraitment/1.jpg",
+      2: "/images/nostraitment/2.jpg",
+      3: "/images/nostraitment/3.jpg",
+      4: "/images/nostraitment/4.jpg",
+      5: "/images/nostraitment/5.jpg",
+      6: "/images/nostraitment/6.jpg",
+      7: "/images/nostraitment/7.jpg",
+      8: "/images/nostraitment/8.jpg",
+      9: "/images/nostraitment/9.png",
+      10: "/images/nostraitment/10.jpg",
+    };
+    return images[card.id] || images[1];
+  };
+
   const handleCardClick = card => {
     // Only open popup on mobile (screen width < 768px)
     if (window.innerWidth < 768) {
@@ -200,10 +216,10 @@ const PhysiotherapySection = () => {
                           hoveredCard === card.id ? "opacity-20" : "opacity-100"
                         } transition-opacity duration-300`}
                       >
-                        <Image
-                          src={`/images/nostraitment/${card.id}.webp`}
-                          fill
-                          sizes="(min-width: 768px) 23vw, 48vw"
+                        <img
+                          src={getCardImage(card)}
+                          loading="lazy"
+                          decoding="async"
                           alt={card.title}
                           className="w-full h-full object-cover"
                         />

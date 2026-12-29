@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
 
@@ -8,68 +7,68 @@ const cardsData = [
     title: "Rééducation Fonctionnelle",
     description:
       "Restaurez force, équilibre et mobilité après une blessure, une opération ou une maladie. Nos techniques visent une reprise d’activité normale et sans douleur.",
-    imageUrl: "/images/nostraitment/1.webp",
+    imageUrl: "/images/nostraitment/1.jpg",
   },
   {
     title: "Thérapie Manuelle",
     description:
       "Techniques de manipulation pour réduire la douleur, améliorer la mobilité et restaurer la fonction articulaire et musculaire.",
-    imageUrl: "/images/nostraitment/2.webp",
+    imageUrl: "/images/nostraitment/2.jpg",
   },
   {
     title: "Kinésithérapie Respiratoire",
     description:
       "Spécialisée pour adultes et enfants, elle améliore la ventilation pulmonaire et aide à désencombrer les voies respiratoires.",
-    imageUrl: "/images/nostraitment/3.webp",
+    imageUrl: "/images/nostraitment/3.jpg",
   },
   {
     title: "Réadaptation Cardiorespiratoire",
     description:
       "Prise en charge pour retrouver la fonction cardiorespiratoire après des maladies ou chirurgies du cœur et des poumons.",
-    imageUrl: "/images/nostraitment/4.webp",
+    imageUrl: "/images/nostraitment/4.jpg",
   },
   {
     title: "Activité Physique Adaptée",
     description:
       "Programme personnalisé avec des exercices sur-mesure pour traiter ou prévenir des maladies chroniques comme le diabète, l’ostéoporose ou l’arthrose.",
-    imageUrl: "/images/nostraitment/5.webp",
+    imageUrl: "/images/nostraitment/5.jpg",
   },
   {
     title: "Drainage Lymphatique",
     description:
       "Technique manuelle ou mécanique, pour réduire les œdèmes et améliorer la circulation veineuse.",
-    imageUrl: "/images/nostraitment/6.webp",
+    imageUrl: "/images/nostraitment/6.jpg",
   },
   {
     title: "Dry Needling",
     description:
       "Utilisation d'aiguilles pour soulager les tensions musculaires et réduire les douleurs chroniques.",
-    imageUrl: "/images/nostraitment/7.webp",
+    imageUrl: "/images/nostraitment/7.jpg",
   },
   {
     title: "Bandage et Strapping",
     description:
       "Stabilisation des articulations ou muscles pour prévenir les blessures et faciliter la récupération.",
-    imageUrl: "/images/nostraitment/8.webp",
+    imageUrl: "/images/nostraitment/8.jpg",
   },
   {
     title: "Rééducation Périnéale",
     description:
       "Prise en charge pré et post-partum pour renforcer le périnée et prévenir ou traiter les troubles urinaires.",
-    imageUrl: "/images/nostraitment/9.webp",
+    imageUrl: "/images/nostraitment/9.png",
   },
   {
     title: "Cupping Thérapie",
     description:
       "Pose de ventouses pour améliorer la circulation, réduire les douleurs et favoriser la récupération.",
-    imageUrl: "/images/nostraitment/10.webp",
+    imageUrl: "/images/nostraitment/10.jpg",
   },
 ];
 
 // --- Styles and Constants (no changes) ---
 const cardTransitionStyle = {
   transition:
-    "flex 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 300ms ease-in-out",
+    "flex 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94), background-position 2000ms cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 300ms ease-in-out",
 };
 const CARDS_PER_VIEW = 3;
 const AUTOPLAY_DELAY = 4000;
@@ -138,20 +137,16 @@ export default function AnimatedCarousel() {
                     ? "flex-[2]"
                     : "flex-[1] hover:scale-x-105"
                 }`}
-                style={cardTransitionStyle}
+                style={{
+                  ...cardTransitionStyle,
+                  backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('${card.imageUrl}')`,
+                  backgroundSize: "cover",
+                  backgroundPosition:
+                    expandedDiv === index ? "left center" : "center center",
+                  backgroundRepeat: "no-repeat",
+                }}
                 onClick={() => handleDivClick(index)}
               >
-                <Image
-                  src={card.imageUrl}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 620px, (min-width: 768px) 50vw, 100vw"
-                  className="-z-10 object-cover brightness-[.7]"
-                  style={{
-                    objectPosition: expandedDiv === index ? "left center" : "center center",
-                    transition: "object-position 2000ms cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-                  }}
-                />
                 <div className="p-6 h-full flex flex-col justify-center items-center">
                   <h3
                     className={`xl1440:text-lg text-sm/5 px-2 font-semibold text-white drop-shadow-lg transition-opacity duration-300 text-center ${

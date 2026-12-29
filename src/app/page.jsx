@@ -194,6 +194,7 @@ const LeCabinet = () => {
               alt="Hero Background"
               fill
               className="object-contain object-right"
+              priority
             />
           </div>
         </div>
@@ -265,6 +266,7 @@ const LeCabinet = () => {
               width={1900}
               height={800}
               className="object-contain object-center"
+              loading="lazy"
             />
           </div>
         </div>

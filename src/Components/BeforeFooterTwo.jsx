@@ -18,12 +18,12 @@ function BeforeFooter() {
         <div className="absolute hidden xl1440:block">
           <div className="w-full h-screen relative z-10">
             <Image
-              src="/images/beforefooter.webp"
-              alt=""
+              src="/images/beforefooter.svg"
+              alt="Hero Background"
               width={1900}
               height={800}
               className="object-contain object-center"
-              unoptimized
+              loading="lazy"
             />
           </div>
         </div>
@@ -31,12 +31,12 @@ function BeforeFooter() {
         <div className="absolute r440:hidden">
           <div className="w-full h-screen relative z-10">
             <Image
-              src="/images/mobilefooterbg.webp"
-              alt=""
+              src="/images/mobilefooterbg.svg"
+              alt="Hero Background"
               width={1900}
               height={800}
               className="object-contain object-center"
-              unoptimized
+              loading="lazy"
             />
           </div>
         </div>

@@ -28,12 +28,12 @@ function page() {
         <div className="absolute hidden xl1440:block">
           <div className="w-full h-screen relative z-10">
             <Image
-              src="/images/contactbg.webp"
-              alt=""
+              src="/images/contactbg.svg"
+              alt="Hero Background"
               width={1900}
               height={800}
               className="object-contain object-center"
-              unoptimized
+              loading="lazy"
             />
           </div>
         </div>
