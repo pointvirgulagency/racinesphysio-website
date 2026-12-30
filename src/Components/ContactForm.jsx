@@ -133,8 +133,15 @@ export default function ContactSection() {
     try {
       const response = await fetch("/api/send-email", { method: "POST", body });
       const result = await response.json().catch(() => null);
-      if (!response.ok || !result)
+       if (!response.ok || !result)
         return error(result?.message || "Envoi impossible. Appelez le 05 37 83 49 45.");
+
+      if (formType === "general") {
+        window.dispatchEvent(
+          new Event("racines:contact-success")
+        );
+      }
+
       setSubmissionStatus({
         state: "success",
         message: formType === "general"
