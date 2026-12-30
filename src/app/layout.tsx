@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import RacinesAnalytics from "@/Components/RacinesAnalytics";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -31,7 +32,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr-MA" className={instrumentSans.className}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+  {children}
+  <RacinesAnalytics />
+</body>
     </html>
   );
 }
