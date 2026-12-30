@@ -110,7 +110,7 @@ const FaqSection = () => {
             <h2 className="xl1440:text-5xl text-2xl md:text-5xl font-bold mb-4">
               Des questions ? <br></br> Nous avons les réponses
             </h2>
-            <p className="xl1440:text-lg text-main mb-8 max-w-md text-base">
+            <p className="mb-8 max-w-md rounded-2xl bg-white/90 p-5 text-base text-main xl1440:text-lg">
               Vous vous demandez si une ordonnance est nécessaire, combien de
               temps dure une séance, ou si les soins sont remboursés ? Cette
               section répond aux questions les plus courantes pour vous
