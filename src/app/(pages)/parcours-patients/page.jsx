@@ -32,7 +32,7 @@ function page() {
               width={1900}
               height={800}
               className="object-contain object-center"
-              priority
+              loading="lazy"
             />
           </div>
         </div>

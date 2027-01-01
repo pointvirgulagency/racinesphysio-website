@@ -218,6 +218,8 @@ const PhysiotherapySection = () => {
                       >
                         <img
                           src={getCardImage(card)}
+                          loading="lazy"
+                          decoding="async"
                           alt={card.title}
                           className="w-full h-full object-cover"
                         />
